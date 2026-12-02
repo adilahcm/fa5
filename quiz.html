@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FA5 Dashboard — Kuiz Latihan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <span class="nav-brand">FA5 Dashboard</span>
+    <a href="index.html" data-tab="overview">Overview</a>
+    <a href="topics.html" data-tab="topics">Topik</a>
+    <a href="students.html" data-tab="students">Pelajar</a>
+    <a href="quiz.html" class="active" data-tab="quiz">Kuiz</a>
+    <button class="dark-toggle" id="dark-toggle" title="Toggle dark mode">🌙</button>
+  </nav>
+
+  <div class="container">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+      <h2 style="font-size:1.25rem; font-weight:700;">🧠 Kuiz Latihan FA5</h2>
+      <button class="btn btn-secondary" id="btn-restart" style="display:none;">↺ Mula Semula</button>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="quiz-filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-topic="all">Semua Topik</button>
+      <button class="filter-btn" data-topic="1">Leases</button>
+      <button class="filter-btn" data-topic="2">Impairment</button>
+      <button class="filter-btn" data-topic="3">Consolidated</button>
+      <button class="filter-btn" data-topic="4">Intra-Group</button>
+      <button class="filter-btn" data-topic="5">Events</button>
+    </div>
+
+    <!-- Quiz progress bar -->
+    <div class="quiz-progress-bar" id="quiz-progress-bar" style="display:none;">
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="quiz-bar-fill" style="width:0%"></div>
+      </div>
+      <span class="quiz-counter" id="quiz-counter">0 / 0</span>
+    </div>
+
+    <!-- Question card -->
+    <div class="card question-card" id="question-card" style="display:none;">
+      <p class="question-text" id="question-text"></p>
+      <ul class="options-list" id="options-list"></ul>
+      <div class="explanation-box" id="explanation-box"></div>
+    </div>
+
+    <!-- Quiz actions -->
+    <div class="quiz-actions" id="quiz-actions" style="display:none;">
+      <span id="answer-status" style="font-size:0.875rem;"></span>
+      <button class="btn btn-primary" id="btn-next">Soalan Seterusnya →</button>
+    </div>
+
+    <!-- Score card -->
+    <div class="card quiz-score-card" id="score-card" style="display:none;"></div>
+
+    <!-- Start state -->
+    <div class="card" id="start-card" style="text-align:center; padding:2.5rem 1rem;">
+      <div style="font-size:2.5rem; margin-bottom:0.75rem;">🎓</div>
+      <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Sedia untuk Berlatih?</h3>
+      <p style="color:var(--color-muted); font-size:0.9rem; margin-bottom:1.25rem;">
+        Pilih topik di atas untuk menapis soalan, kemudian tekan butang di bawah untuk mulakan kuiz.
+      </p>
+      <button class="btn btn-primary" id="btn-start" style="font-size:1rem; padding:0.6rem 2rem;">Mulakan Kuiz</button>
+    </div>
+
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

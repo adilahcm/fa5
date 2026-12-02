@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FA5 Dashboard — Senarai Pelajar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <span class="nav-brand">FA5 Dashboard</span>
+    <a href="index.html" data-tab="overview">Overview</a>
+    <a href="topics.html" data-tab="topics">Topik</a>
+    <a href="students.html" class="active" data-tab="students">Pelajar</a>
+    <a href="quiz.html" data-tab="quiz">Kuiz</a>
+    <button class="dark-toggle" id="dark-toggle" title="Toggle dark mode">🌙</button>
+  </nav>
+
+  <div class="container">
+
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; flex-wrap:wrap; gap:0.75rem;">
+      <h2 style="font-size:1.25rem; font-weight:700;">Senarai Pelajar</h2>
+      <button class="btn btn-primary" id="btn-add-student">+ Tambah Pelajar</button>
+    </div>
+
+    <!-- Stat summary -->
+    <div class="stat-grid" id="student-stats" style="margin-bottom:1.25rem;"></div>
+
+    <!-- Search + Table -->
+    <div class="card">
+      <div class="students-toolbar">
+        <input type="text" id="search-input" placeholder="Cari nama pelajar..." />
+        <button class="btn btn-secondary" id="btn-clear-search" style="display:none;">✕ Clear</button>
+      </div>
+      <div class="students-table-wrap">
+        <table class="students-table" id="students-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nama Pelajar</th>
+              <th>Leases</th>
+              <th>Impairment</th>
+              <th>Consolidated</th>
+              <th>Intra-Group</th>
+              <th>Events</th>
+              <th>Progress</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="students-tbody"></tbody>
+        </table>
+        <div id="students-empty" class="empty-state" style="display:none;">
+          Tiada pelajar dijumpai. Klik "+ Tambah Pelajar" untuk mula.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Add Student Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>Tambah Pelajar Baru</h3>
+      <label for="input-name">Nama Penuh</label>
+      <input type="text" id="input-name" placeholder="Contoh: Ahmad bin Ali" autocomplete="off" />
+      <label for="input-matric">No. Matrik</label>
+      <input type="text" id="input-matric" placeholder="Contoh: 2023001234" autocomplete="off" />
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel-modal">Batal</button>
+        <button class="btn btn-primary" id="btn-save-student">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/students.js"></script>
+</body>
+</html>

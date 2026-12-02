@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,38 +13,70 @@
 
   <nav class="nav">
     <span class="nav-brand">FA5 Dashboard</span>
-    <a href="index.html" class="active">Overview</a>
-    <a href="topics.html">Topics</a>
+    <a href="index.html" class="active" data-tab="overview">Overview</a>
+    <a href="topics.html" data-tab="topics">Topik</a>
+    <a href="students.html" data-tab="students">Pelajar</a>
+    <a href="quiz.html" data-tab="quiz">Kuiz</a>
+    <button class="dark-toggle" id="dark-toggle" title="Toggle dark mode">🌙</button>
   </nav>
 
   <div class="container">
-    <main>
 
-      <!-- Header Card -->
+    <!-- Welcome Card -->
+    <div class="welcome-card">
+      <h1>Selamat datang, <span id="student-name"></span>! 👋</h1>
+      <p>Financial Accounting 5 — Semester 5</p>
+      <div id="next-event-countdown" class="welcome-countdown" style="display:none;">
+        <span>📅</span>
+        <span id="countdown-text"></span>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-selesai">0</div>
+        <div class="stat-lbl">Topik Selesai</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-sedang">0</div>
+        <div class="stat-lbl">Sedang Belajar</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-belum">5</div>
+        <div class="stat-lbl">Belum Mula</div>
+      </div>
+    </div>
+
+    <!-- Progress Card (full width) -->
+    <div class="card">
+      <h2 class="card-title">📊 Kemajuan Pembelajaran</h2>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progress-label">0 / 5 Topik Selesai (0%)</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
+        </div>
+        <div class="progress-motivation" id="progress-motivation"></div>
+      </div>
+    </div>
+
+    <!-- Due Dates + Announcements 2-col grid -->
+    <div class="overview-grid">
+
+      <!-- Due Dates -->
       <div class="card">
-        <h1 style="font-size:1.3rem; font-weight:700;">Welcome, <span id="student-name"></span> 👋</h1>
-        <p style="color:var(--color-muted); margin-top:0.25rem;">Financial Accounting 5 — Semester 5</p>
+        <h2 class="card-title">📅 Tarikh Akhir</h2>
+        <div id="due-dates-list"></div>
       </div>
 
-      <!-- Due Dates Card -->
+      <!-- Announcements -->
       <div class="card">
-        <h2 class="card-title">📅 Upcoming Due Dates</h2>
-        <ul id="due-dates-list" style="list-style:none; display:flex; flex-direction:column; gap:0.5rem;"></ul>
+        <h2 class="card-title">📢 Pengumuman</h2>
+        <div id="announcements-list"></div>
       </div>
 
-      <!-- Announcements Card -->
-      <div class="card">
-        <h2 class="card-title">📢 Announcements</h2>
-        <ul id="announcements-list" style="list-style:none; display:flex; flex-direction:column; gap:0.6rem;"></ul>
-      </div>
+    </div>
 
-      <!-- Progress Summary Card -->
-      <div class="card">
-        <h2 class="card-title">📊 Progress Summary</h2>
-        <p id="progress-summary" style="font-size:1.05rem; font-weight:600; color:var(--color-primary);"></p>
-      </div>
-
-    </main>
   </div>
 
   <script src="js/data.js"></script>

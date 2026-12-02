@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FA5 Dashboard — Topik & Nota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <span class="nav-brand">FA5 Dashboard</span>
+    <a href="index.html" data-tab="overview">Overview</a>
+    <a href="topics.html" class="active" data-tab="topics">Topik</a>
+    <a href="students.html" data-tab="students">Pelajar</a>
+    <a href="quiz.html" data-tab="quiz">Kuiz</a>
+    <button class="dark-toggle" id="dark-toggle" title="Toggle dark mode">🌙</button>
+  </nav>
+
+  <main class="container">
+    <h2 style="margin-bottom: 1.25rem; font-size: 1.25rem; font-weight: 700;">Topik &amp; Nota</h2>
+    <div id="topics-grid"></div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/topics.js"></script>
+</body>
+</html>
