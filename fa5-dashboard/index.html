@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FA5 Dashboard — Overview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <span class="nav-brand">FA5 Dashboard</span>
+    <a href="index.html" class="active">Overview</a>
+    <a href="topics.html">Topics</a>
+  </nav>
+
+  <div class="container">
+    <main>
+
+      <!-- Header Card -->
+      <div class="card">
+        <h1 style="font-size:1.3rem; font-weight:700;">Welcome, <span id="student-name"></span> 👋</h1>
+        <p style="color:var(--color-muted); margin-top:0.25rem;">Financial Accounting 5 — Semester 5</p>
+      </div>
+
+      <!-- Due Dates Card -->
+      <div class="card">
+        <h2 class="card-title">📅 Upcoming Due Dates</h2>
+        <ul id="due-dates-list" style="list-style:none; display:flex; flex-direction:column; gap:0.5rem;"></ul>
+      </div>
+
+      <!-- Announcements Card -->
+      <div class="card">
+        <h2 class="card-title">📢 Announcements</h2>
+        <ul id="announcements-list" style="list-style:none; display:flex; flex-direction:column; gap:0.6rem;"></ul>
+      </div>
+
+      <!-- Progress Summary Card -->
+      <div class="card">
+        <h2 class="card-title">📊 Progress Summary</h2>
+        <p id="progress-summary" style="font-size:1.05rem; font-weight:600; color:var(--color-primary);"></p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/overview.js"></script>
+</body>
+</html>
